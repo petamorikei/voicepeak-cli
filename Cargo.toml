@@ -1,7 +1,8 @@
 [package]
 name = "voicepeak-cli"
 version = "0.9.0"
-edition = "2021"
+edition = "2024"
+rust-version = "1.89"
 authors = ["Petamori Kei <petamorikei@gmail.com>"]
 description = "A command-line interface wrapper for VOICEPEAK text-to-speech software"
 readme = "README.md"
@@ -17,11 +18,13 @@ name = "vpsay"
 path = "src/main.rs"
 
 [dependencies]
-clap = { version = "4.0", features = ["derive"] }
+anyhow = "1.0"
+clap = { version = "4.5", features = ["derive"] }
 tempfile = "3.0"
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
 toml = "0.8"
 dirs = "6.0"
-fs2 = "0.4"
+
+[target.'cfg(unix)'.dependencies]
 libc = "0.2"
